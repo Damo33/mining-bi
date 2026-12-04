@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1110"><title>Mining BI — Intelligence opérationnelle</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Mining BI accueil"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23 17 5l9 5-2 4-6-3-8 13H6Zm11-3 3-5 7 4-2 4-5-2-2 3h-5l4-4Z" fill="currentColor"/><path d="M5 26h23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>MINING<span class="brand-light">BI</span><small>INTELLIGENCE MINIÈRE</small></span></a>
+      <div class="workspace-label">ESPACE DE TRAVAIL</div>
+      <button class="site-picker" id="sitePicker"><span class="site-dot"></span><span><b>Opérations Guinée</b><small>Vue consolidée</small></span><span class="chevron">⌄</span></button>
+      <div class="nav-label">PILOTAGE</div>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span>Vue exécutive</button>
+        <button class="nav-item" data-view="production"><span class="nav-icon">⛏</span>Production<span class="nav-badge">3</span></button>
+        <button class="nav-item" data-view="fleet"><span class="nav-icon">▰</span>Flotte & transport</button>
+        <button class="nav-item" data-view="finance"><span class="nav-icon">▤</span>Finances</button>
+      </nav>
+      <div class="nav-label nav-label-spaced">OPÉRATIONS</div>
+      <nav class="main-nav" aria-label="Opérations">
+        <button class="nav-item" data-view="equipment"><span class="nav-icon">⚙</span>Équipements</button>
+        <button class="nav-item" data-view="contracts"><span class="nav-icon">▧</span>Contrats & achats</button>
+        <button class="nav-item" data-view="market"><span class="nav-icon">↗</span>Marché</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-card"><span class="source-indicator"></span><div><b id="sourceLabel">Mode démonstration</b><small id="sourceDetail">Données fictives · à remplacer</small></div><button id="dataInfo" aria-label="À propos des données">i</button></div>
+        <button class="nav-item analyst-link" data-view="analyst"><span class="nav-icon">✳</span>Analyste local<span class="online-dot"></span></button>
+        <div class="user-row"><div class="avatar">AD</div><div><b>Administrateur</b><small>Équipe finance</small></div><button aria-label="Paramètres">•••</button></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumbs"><span>Opérations Guinée</span><span class="crumb-sep">/</span><b id="crumbCurrent">Vue exécutive</b></div><div class="top-actions"><span class="period-label">PÉRIODE</span><select id="periodSelect" aria-label="Période"><option value="month">Ce mois</option><option value="quarter">Ce trimestre</option><option value="year">Cette année</option></select><button class="icon-button" title="Notifications" aria-label="Notifications"><span class="bell">♧</span><i></i></button><div class="top-avatar">AD</div></div></header>
+      <section class="page-wrap">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>TABLEAU DE BORD <span class="eyebrow-dot">•</span> GUINÉE</div><h1 id="pageTitle">Vue exécutive</h1><p id="pageSubtitle">La performance de vos opérations, en un seul regard.</p></div><div class="heading-actions"><span class="updated-label"><span class="pulse"></span><span id="updatedAt">Actualisé à l’instant</span></span><button class="button button-quiet" id="exportButton"><span>↓</span> Exporter</button><label class="button button-primary" for="csvInput"><span>＋</span> Importer des données</label><input type="file" id="csvInput" accept=".csv,text/csv" hidden></div></div>
+        <div class="demo-banner" id="demoBanner"><span class="demo-icon">i</span><span><b>Environnement de démonstration</b> — les chiffres présentés sont fictifs. Importez votre CSV pour visualiser vos données.</span><button id="dismissBanner" aria-label="Fermer">×</button></div>
+        <div id="viewContent"></div>
+        <footer class="page-footer"><span>MINING BI <span class="footer-sep">·</span> Aperçu exécutif</span><span>Données privées, traitées localement <span class="privacy-icon">◈</span></span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Fermer">×</button><div class="modal-kicker">SOURCE DES DONNÉES</div><h2 id="modalTitle">Des chiffres clairs, des sources claires.</h2><p>Les données affichées sont des exemples destinés à présenter l’interface. Aucun indicateur ne décrit une mine réelle.</p><p>Importez un fichier CSV pour remplacer les exemples. Le fichier est conservé uniquement sur cet ordinateur.</p><p>Les prix des minerais ne sont pas affichés : aucune source de cotations vérifiée n’est configurée.</p></section></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
